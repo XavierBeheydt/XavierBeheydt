@@ -1,0 +1,9 @@
+{{/* Copyright (c) 2026 Xavier Beheydt
+   SPDX-License-Identifier: MPL-2.0 */}}
+{{ define "main" }}
+<article class="post">
+  <h1>{{ .Title }}</h1>
+  {{ with .Description }}<p class="lead">{{ . }}</p>{{ end }}
+  {{ .Content }}
+</article>
+{{ end }}

@@ -1,0 +1,33 @@
+{{/* Copyright (c) 2026 Xavier Beheydt
+   SPDX-License-Identifier: MPL-2.0
+   Theme adapted from AIperture-Labs/blog. */}}
+<!doctype html>
+<html lang="{{ site.Language.LanguageCode }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0f17">
+  <title>{{ if .IsHome }}{{ site.Title }} · {{ i18n "role" }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
+  <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}">
+  {{ range .AllTranslations }}<link rel="alternate" hreflang="{{ .Language.LanguageCode }}" href="{{ .Permalink }}">
+  {{ end }}
+  {{ $css := slice (resources.Get "css/main.css") (resources.Get "css/syntax.css") | resources.Concat "css/site.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+</head>
+<body>
+  <div class="wrap">
+  <header class="site-header">
+    <span class="kicker">// {{ i18n "role" }}</span>
+    <a class="site-title" href="{{ "/" | relLangURL }}">{{ site.Title }}</a>
+    <nav>
+      {{ range site.Menus.main }}<a href="{{ .URL }}">{{ .Name | lower }}</a>{{ end }}
+      {{ range .Translations }}<a class="lang" href="{{ .RelPermalink }}" hreflang="{{ .Language.LanguageCode }}">{{ .Language.LanguageName | lower }}</a>{{ end }}
+    </nav>
+  </header>
+  <main>{{ block "main" . }}{{ end }}</main>
+  <footer class="site-footer">
+    © {{ now.Year }} {{ site.Copyright }} · <a href="{{ site.Params.github }}">GitHub</a> · <a href="{{ site.Params.linkedin }}">LinkedIn</a> · <a href="{{ site.Params.source }}">{{ i18n "source" }}</a>
+  </footer>
+  </div>
+</body>
+</html>
