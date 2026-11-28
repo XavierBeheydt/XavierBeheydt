@@ -1,0 +1,22 @@
+{{/* Copyright (c) 2026 Xavier Beheydt
+   SPDX-License-Identifier: MPL-2.0 */}}
+{{ define "main" }}
+<section class="hero">
+  <h1>{{ .Title }}</h1>
+  <p class="lead">{{ .Params.tagline }}</p>
+</section>
+{{ .Content }}
+<div class="cta">
+  {{ range .Params.cta }}<a class="btn{{ if .primary }} primary{{ end }}" href="{{ .url | relLangURL }}">{{ i18n .label }}</a>{{ end }}
+</div>
+<h2>{{ i18n "featured" }}</h2>
+<div class="cards">
+{{ range .Params.featured }}
+  <div class="card">
+    <h3><a href="{{ .url }}">{{ .name }}</a></h3>
+    <p>{{ .text }}</p>
+    <div class="tags">{{ delimit .tags " · " }}</div>
+  </div>
+{{ end }}
+</div>
+{{ end }}
